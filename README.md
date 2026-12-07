@@ -13,6 +13,8 @@ Choose **Scale to 8**. The batch gets twice as large, while its cost per serving
 | Batch total | RD$139.71 | RD$279.42 |
 | Cost per serving | RD$34.93 | RD$34.93 |
 
+Try the stepper from 4 to 7 servings for a non-integer scale. The batch displays RD$244.49 and the cost per serving still displays RD$34.93.
+
 [Watch the original RecetaPro flow](https://www.linkedin.com/feed/update/urn:li:activity:7535490582937387009/).
 
 ## Run locally

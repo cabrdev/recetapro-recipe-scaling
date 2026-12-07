@@ -18,14 +18,30 @@ void main() {
     expect(find.text(r'RD$139.71'), findsOneWidget);
   });
 
-  testWidgets('stepper revises the total for a single added serving', (
+  testWidgets('non-multiple batch scaling keeps the cost per serving', (
     tester,
   ) async {
     await tester.pumpWidget(const RecipeScalingApp());
-    await tester.tap(find.byTooltip('Increase servings'));
+    final increase = find.byTooltip('Increase servings');
+
+    await tester.tap(increase);
     await tester.pumpAndSettle();
     expect(find.text('5'), findsOneWidget);
     expect(find.text(r'RD$174.64'), findsOneWidget);
+
+    for (var servings = 6; servings <= 7; servings++) {
+      await tester.tap(increase);
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('7'), findsOneWidget);
+    expect(find.text(r'RD$244.49'), findsOneWidget);
+    expect(find.text(r'RD$34.93'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Decrease servings'));
+    await tester.pumpAndSettle();
+    expect(find.text('6'), findsOneWidget);
+    expect(find.text(r'RD$209.57'), findsOneWidget);
+    expect(find.text(r'RD$34.93'), findsOneWidget);
   });
 
   testWidgets('the demo fits a narrow viewport with large text', (
